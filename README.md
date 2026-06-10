@@ -1,0 +1,116 @@
+# 项目开发起始模板
+
+> 新项目从这里开始。拷走 → 填 CLAUDE.md → `/lt2-pipeline` 启动开发。
+
+---
+
+## 目录结构
+
+```
+project-root/
+├── docs/
+│   ├── requirements/        # 需求文档（PRD、用户故事）
+│   ├── specs/               # 技术规格（API 设计、架构决策、数据模型）
+│   └── milestones/          # 迭代计划、发布记录、进度追踪
+├── design/
+│   ├── mockups/             # 页面原型、线框图
+│   ├── assets/              # 图标、图片、字体（设计源文件）
+│   └── style-guide/         # 设计规范、UI 提示词
+├── app/
+│   ├── frontend/            # 前端脚手架（package.json、vite.config.ts 放这里）
+│   ├── backend/             # 后端脚手架（pom.xml / go.mod / requirements.txt 放这里）
+│   └── database/
+│       └── SqlInit.sql      # 建表 DDL + 初始演示数据
+├── .claude/
+│   └── skills/              # AI 协作 Skill 集（8 个 Skill，开箱即用）
+├── CLAUDE.md                # 项目级 AI 协作指引（技术栈、约定、命令）
+└── README.md                # 本文件
+```
+
+---
+
+## 快速开始
+
+### 1. 拷走模板
+
+```bash
+cp -r agent/ my-new-project/
+cd my-new-project/
+```
+
+### 2. 填写 CLAUDE.md
+
+打开 [`CLAUDE.md`](CLAUDE.md)，填写：
+- 项目简介（一句话 + 目标用户）
+- 技术栈（前端框架、后端语言、数据库）
+- 后端架构（单后端还是多后端？各负责什么？）
+- 常用命令
+
+### 3. 启动 AI 开发流水线
+
+```bash
+/lt2-pipeline
+```
+
+AI 自动检测项目状态，选择模式开始干活。
+
+---
+
+## 内置 Skill 集
+
+| Skill | 作用 |
+|-------|------|
+| `lt2-pipeline` | 🚪 唯一入口，状态检测 + 模式路由 |
+| `project-manager` | 📋 需求访谈 → PRD + 页面布局 |
+| `ui-designer` | 🎨 分层 UI 提示词（L1→L2→L3） |
+| `frontend-init` | 🔧 规范化前端代码 + PRD 对齐 |
+| `tech-lead` | 🏗️ 模块划分 → 数据模型 → API 设计 → 开发计划 |
+| `backend-dev` | ☕ Java Spring Boot 逐端点开发 |
+| `backend-dev-python` | 🐍 Python FastAPI 逐端点开发 |
+| `backend-dev-standards` | 📐 公共工程规范（日志、注释、硬编码） |
+
+> 详细架构说明见 [.claude/skills/ARCHITECTURE.md](.claude/skills/ARCHITECTURE.md)
+
+---
+
+## 核心流程
+
+```
+前端先行 → 页面可见，需求确定 → 数据库设计 → 后端开发
+```
+
+1. **产品沟通** — 澄清需求，产出 PRD 和页面布局
+2. **UI 设计** — 生成分层提示词，用户拿去外部平台生成前端代码
+3. **前端规范化** — 补路由、拦截器、目录规范，检查与 PRD 的一致性
+4. **技术设计** — 看前端定数据模型和 API，划分模块，制定开发计划
+5. **并行开发** — 无耦合模块多 Agent 同时开工，基础模块串行
+6. **联调收尾** — 全链路验收，清理死数据
+
+---
+
+## 三种工作模式
+
+| 你说 | → AI 选 |
+|------|---------|
+| 「启动一个新项目」 | 🆕 新建 — 完整流水线 |
+| 「加一个 XX 功能」 | ➕ 扩展 — 增量叠加 |
+| 「修 XX bug」 | 🔧 维护 — 单 Agent 闭环 |
+
+---
+
+## 文件去向
+
+开发过程中各 Skill 产出落点：
+
+| 产出 | 位置 | 谁产生 |
+|------|------|--------|
+| 需求文档 | `docs/requirements/PRD.md` | project-manager |
+| 页面布局 | `design/style-guide/LayoutOutline.md` | project-manager |
+| UI 提示词 | `design/style-guide/DesignPrompts.md` | ui-designer |
+| 前端现状 | `docs/milestones/FRONTEND_STATUS.md` | frontend-init |
+| 模块划分 | `docs/specs/ModuleDesign.md` | tech-lead |
+| 数据模型 | `docs/specs/DataModel.md` | tech-lead |
+| API 设计 | `docs/specs/APIDesign.md` | tech-lead |
+| 开发计划 | `docs/milestones/DevelopmentPlan.md` | tech-lead |
+| 数据库脚本 | `app/database/SqlInit.sql` | tech-lead |
+| 进度追踪 | `docs/milestones/PROGRESS.md` | lt2-pipeline |
