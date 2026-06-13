@@ -85,15 +85,93 @@
 | Entity / Model | 类级注释（对应哪张表/什么业务实体）；非自解释字段的注释 |
 | 数据访问层 | 每个自定义查询方法的注释（做什么查询、返回什么、参数含义） |
 | Service 接口 | 每个方法完整注释：参数、返回值、异常、一句话描述业务目的 |
-| Service 实现 | 非显而易见的业务逻辑上方加注释，说明**为什么**这样做（不是做了什么） |
-| Controller / Router | 类级/模块级注释说明职责范围；每个端点注释说明业务用途 |
+| Service 实现 | **步骤注释**（见下方"步骤注释"节）+ 非显而易见的业务逻辑上方加注释，说明**为什么**这样做 |
+| Controller / Router | 类级/模块级注释说明职责范围；每个端点注释说明业务用途；非纯透传的方法写步骤注释 |
 | DTO / Schema | 每个字段注释说明其含义和是否必填 |
 | 配置/常量/枚举 | 每个常量/枚举值注释说明其含义及使用场景 |
+
+### 步骤注释（强制）
+
+方法实现体内部必须按逻辑步骤分段，每个步骤前加一行注释说明**这一步做什么**。目的是让维护者（三个月后的自己）无需逐行推理就能快速定位到目标步骤。
+
+**规则**：
+- **粒度**：一个步骤 = 一个逻辑阶段（如"校验参数"、"查询数据库"、"组装返回"），不是每一行代码
+- **格式**：`// Step N: 该步骤做什么` 或 `// 该步骤做什么`（语言无关——Java 用 `//`，Python 用 `#`）
+- **位置**：写在对应代码块的上方，独占一行，与代码块之间不留空行
+- **适用范围**：所有非纯透传的方法实现——Service 层方法、包含逻辑的 Controller 方法、复杂的 Mapper/DAO 方法
+
+**正例**（维护者一眼看清流程）：
+```java
+public void processWordFeedback(Long userId, Long wordId, Boolean known) {
+    // Step 1: 查询用户对该单词的学习进度
+    UserWordProgress progress = progressMapper.selectByUserAndWord(userId, wordId);
+
+    // Step 2: 无进度记录则新建，有则更新认识次数
+    if (progress == null) {
+        progress = new UserWordProgress();
+        progress.setUserId(userId);
+        progress.setWordId(wordId);
+        progress.setKnownCount(known ? 1 : 0);
+        progressMapper.insert(progress);
+    } else {
+        if (known) {
+            progress.setKnownCount(progress.getKnownCount() + 1);
+        }
+        progressMapper.updateById(progress);
+    }
+
+    // Step 3: 满足条件时触发 AI 出题（认识 ≥ 3 次）
+    if (progress.getKnownCount() >= 3) {
+        generateExercise(userId);
+    }
+}
+```
+
+**反例**（零步骤注释——维护者必须逐行推理）：
+```java
+public void processWordFeedback(Long userId, Long wordId, Boolean known) {
+    UserWordProgress progress = progressMapper.selectByUserAndWord(userId, wordId);
+    if (progress == null) {
+        progress = new UserWordProgress();
+        progress.setUserId(userId);
+        progress.setWordId(wordId);
+        progress.setKnownCount(known ? 1 : 0);
+        progressMapper.insert(progress);
+    } else {
+        if (known) {
+            progress.setKnownCount(progress.getKnownCount() + 1);
+        }
+        progressMapper.updateById(progress);
+    }
+    if (progress.getKnownCount() >= 3) {
+        generateExercise(userId);
+    }
+}
+```
+
+**Python 正例**：
+```python
+async def process_word_feedback(user_id: int, word_id: int, known: bool) -> dict:
+    # Step 1: 查询用户对该单词的学习进度
+    progress = await db.fetch_progress(user_id, word_id)
+
+    # Step 2: 无进度记录则新建，有则更新认识次数
+    if progress is None:
+        progress = await db.insert_progress(user_id, word_id, 1 if known else 0)
+    elif known:
+        await db.increment_known_count(user_id, word_id)
+
+    # Step 3: 满足条件时触发 AI 出题（认识 ≥ 3 次）
+    if progress["known_count"] >= 3:
+        await generate_exercise(user_id)
+
+    return progress
+```
 
 ### 注释原则
 
 - 公开接口 → 写"给调用方看的"：参数要求、返回值含义、可能抛出的异常
-- 内部实现 → 写"为什么"：业务规则出处、边界条件原因、临时 workaround 的理由
+- 内部实现 → **步骤注释**说明"这一段做什么"（结构导航，快速定位）；"为什么"注释说明"为什么这样做"（决策背景，如业务规则出处、边界条件原因、临时 workaround 理由）。两者互补——简单步骤只需步骤注释，涉及业务规则或边界处理时两者都写
 - DDL、DTO、Entity → 写"字段是什么"
 - 简单 getter/setter/赋值/透传 → 不需要注释
 

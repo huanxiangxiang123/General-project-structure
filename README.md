@@ -24,6 +24,8 @@ project-root/
 ├── .claude/
 │   └── skills/              # AI 协作 Skill 集（8 个 Skill，开箱即用）
 ├── CLAUDE.md                # 项目级 AI 协作指引（技术栈、约定、命令）
+├── CLAUDE.local.md          # 本地个人配置（不提交 Git）
+├── .gitignore               # 排除 CLAUDE.local.md 等本地文件
 └── README.md                # 本文件
 ```
 
@@ -114,3 +116,33 @@ AI 自动检测项目状态，选择模式开始干活。
 | 开发计划 | `docs/milestones/DevelopmentPlan.md` | tech-lead |
 | 数据库脚本 | `app/database/SqlInit.sql` | tech-lead |
 | 进度追踪 | `docs/milestones/PROGRESS.md` | lt2-pipeline |
+
+---
+
+## 记忆系统（四层架构）
+
+> 新 AI 会话自动加载，无需每次重新探索项目。优先级从低到高，后加载的覆盖前者。
+
+```
+Layer 2   ~/.claude/CLAUDE.md       个人设定    我是谁，偏好什么，跨项目复用
+Layer 3   <project>/CLAUDE.md       项目核心    技术栈、架构、命名规范、常用命令、避坑指南
+Layer 4   <project>/CLAUDE.local.md 本地私密    本地路径、测试账号、密钥（不提交 Git）
+记忆层     memory/                    AI 笔记本   AI 边用边学，跨会话自动保留
+```
+
+### 各层职责
+
+| 层 | 文件 | Git | 放什么 |
+|----|------|-----|--------|
+| 用户级 | `~/.claude/CLAUDE.md` | 不提交 | 角色、编码习惯、交互偏好、项目结构约定 |
+| 项目级 | `<project>/CLAUDE.md` | ✅ 提交 | 项目简介、技术栈、架构设计、命名规范、常用命令、避坑指南 |
+| 本地级 | `<project>/CLAUDE.local.md` | ❌ `.gitignore` | 本地路径、数据库密码、测试账号、API Key |
+| 记忆层 | `~/.claude/projects/<hash>/memory/` | 不提交 | 架构决策、反馈偏好、项目模式（AI 自动维护） |
+
+### 原则
+
+- **从大到小**：先描述项目全貌，再深入模块和组件
+- **简洁可执行**：规则直接、明确、不给 AI 留模糊空间
+- **只写不变的**：架构决策、约定规范、避坑指南。不写密钥和过时内容
+- **新不写旧**：CLAUDE.md 不写 PROGRESS.md 已记录的进度信息
+- **后加载覆盖前加载**：项目级覆盖用户级，本地级覆盖项目级。记忆补充但不覆盖规则
