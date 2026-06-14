@@ -1,5 +1,5 @@
 ---
-name: backend-dev
+name: backend-dev-java
 description: Java Spring Boot 后端增量开发 — 以"一个 API 端点"为粒度逐步构建，技术栈 Spring Boot + MyBatis-Plus + MySQL，每步可测试可审查。
 trigger:
   - 后端开发
@@ -16,7 +16,7 @@ dependency: tech-lead（需要先有 docs/specs/ 和开发计划）
 
 适用技术栈：**Spring Boot + MyBatis-Plus + MySQL**。以**一个 API 端点**为粒度逐步构建后端。
 
-> **公共工程规范**：日志、注释、硬编码、面向维护等通用纪律见 [backend-dev-standards.md](../backend-dev-standards.md)。本文件只包含 Spring Boot 技术栈特定内容。
+> **公共工程规范**：日志、注释、硬编码、面向维护等通用纪律见 [backend-dev-standards.md](../standards/backend-dev-standards.md)。本文件只包含 Spring Boot 技术栈特定内容。
 
 ---
 
@@ -156,7 +156,7 @@ public interface UserMapper extends BaseMapper<User> {
 ```yaml
 mybatis-plus:
   mapper-locations: classpath:mapper/*.xml
-  type-aliases-package: com.itheima.backend.entity
+  type-aliases-package: {{basePackage}}.entity
   configuration:
     map-underscore-to-camel-case: true
     log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl  # SQL 日志走 SLF4J
@@ -201,4 +201,4 @@ mybatis-plus:
 | `localStorage.setItem('token','xxx')` | 登录成功从 API 响应获取真实 token |
 | 组件内直接修改数组 | 先调 API 创建，成功后重新拉取列表 |
 
-> 详见 [backend-dev-standards.md](../backend-dev-standards.md) 的「前后端对齐」和「进度追踪」。
+> 详见 [backend-dev-standards.md](../standards/backend-dev-standards.md) 的「前后端对齐」和「进度追踪」。

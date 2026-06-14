@@ -16,7 +16,7 @@ dependency: tech-lead（需要先有 docs/specs/ 和开发计划）
 
 适用技术栈：**FastAPI + Pydantic + httpx**。以**一个 API 端点**为粒度逐步构建后端。
 
-> **公共工程规范**：日志、注释、硬编码、面向维护等通用纪律见 [backend-dev-standards.md](../backend-dev-standards.md)。本文件只包含 Python / FastAPI 技术栈特定内容。
+> **公共工程规范**：日志、注释、硬编码、面向维护等通用纪律见 [backend-dev-standards.md](../standards/backend-dev-standards.md)。本文件只包含 Python / FastAPI 技术栈特定内容。
 
 ---
 
@@ -336,4 +336,4 @@ main.py       → 全局 exception_handler 兜底
 - routers 层负责"翻译"——标准异常 → HTTP 状态码
 - main.py 全局处理器捕获所有漏网异常，返回 500
 
-> 日志、注释、硬编码杜绝、面向维护等通用规范见 [backend-dev-standards.md](../backend-dev-standards.md)。
+> 日志、注释、硬编码杜绝、面向维护等通用规范见 [backend-dev-standards.md](../standards/backend-dev-standards.md)。

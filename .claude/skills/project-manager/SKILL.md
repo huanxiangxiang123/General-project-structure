@@ -9,7 +9,6 @@ trigger:
   - 页面结构
   - PRD
   - 需求分析
-project_structure: 遵循 rules/common/project-structure.md
 ---
 
 # 项目经理 Skill

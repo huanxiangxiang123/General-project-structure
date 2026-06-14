@@ -1,6 +1,6 @@
 ---
-name: lt2-pipeline
-description: LT2 项目开发流水线 — 唯一入口。自动检测项目状态，三种模式覆盖：新建项目 / 扩展功能 / 代码维护。
+name: dev-pipeline
+description: 项目开发流水线 — 唯一入口。自动检测项目状态，三种模式覆盖：新建项目 / 扩展功能 / 代码维护。
 trigger:
   - 开始项目
   - 启动开发
@@ -19,7 +19,7 @@ trigger:
   - 重构
 ---
 
-# LT2 开发流水线
+# 开发流水线
 
 **唯一入口**。你不知道内部有几个 Skill、先后顺序是什么——只需运行此命令，流水线自动检测项目状态并选择合适模式推进。
 
@@ -99,7 +99,7 @@ Phase 6  联调收尾           全链路验收 → 清理死数据 → 边界�
 2. 基础模块（被依赖模块，如 auth）→ **串行**完成
 3. 无耦合模块 → **并行**启动多个 Agent 同时开发
 4. 每个 Agent 内部闭环：后端端点 → curl 验证 → 替换前端死数据
-5. 多后端项目：根据模块的「后端归属」分发到 `/backend-dev` 或 `/backend-dev-python`
+5. 多后端项目：根据模块的「后端归属」分发到 `/backend-dev-java` 或 `/backend-dev-python`
 
 **每完成一个并行组暂停确认。** 进度实时写入 `PROGRESS.md`。
 
@@ -255,7 +255,7 @@ Step E6  新老联调验证  → 全链路验收 + 老功能回归
 1. 读取更新后的 `DevelopmentPlan.md` 和 `ModuleDesign.md`
 2. 识别新模块的依赖关系
 3. **单模块** → 单 Agent 串行开发
-4. **多模块且无耦合** → 并行启动多个 Agent（`/backend-dev` 或 `/backend-dev-python`）
+4. **多模块且无耦合** → 并行启动多个 Agent（`/backend-dev-java` 或 `/backend-dev-python`）
 5. 每个 Agent 内部闭环：后端端点 → curl 验证 → 前端死数据替换 / 新接口接入
 6. 多后端项目：按模块的「后端归属」分发到对应的 dev skill
 
@@ -305,7 +305,7 @@ Step M4  汇报  → 文件变更清单 + 验证结果 + 设计文档同步提�
 
 ## PROGRESS.md 管理
 
-lt2-pipeline 负责 `docs/milestones/PROGRESS.md` 的创建和维护。跨会话通过 PROGRESS.md 续接——「继续开发」时读取它来判断断点。
+dev-pipeline 负责 `docs/milestones/PROGRESS.md` 的创建和维护。跨会话通过 PROGRESS.md 续接——「继续开发」时读取它来判断断点。
 
 进度文件格式由 pipeline 管理，子 skill 只负责在完成端点/模块后汇报，pipeline 统一写入。
 
@@ -317,6 +317,6 @@ lt2-pipeline 负责 `docs/milestones/PROGRESS.md` 的创建和维护。跨会话
 
 - **Phase 0**：检测所有后端的存在性和结构规范性
 - **Phase 4**：tech-lead 为每个模块/接口标注后端归属
-- **Phase 5**：根据归属分发到 `/backend-dev`（Java）或 `/backend-dev-python`（Python）
+- **Phase 5**：根据归属分发到 `/backend-dev-java`（Java）或 `/backend-dev-python`（Python）
 - **跨后端依赖**：被调用方先于调用方开发
 - **维护模式**：先改被调用方 → 验证 → 再改调用方 → 全链路回归

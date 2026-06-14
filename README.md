@@ -1,6 +1,6 @@
 # 项目开发起始模板
 
-> 新项目从这里开始。拷走 → 填 CLAUDE.md → `/lt2-pipeline` 启动开发。
+> 新项目从这里开始。拷走 → 填 CLAUDE.md → `/dev-pipeline` 启动开发。
 
 ---
 
@@ -22,7 +22,8 @@ project-root/
 │   └── database/
 │       └── SqlInit.sql      # 建表 DDL + 初始演示数据
 ├── .claude/
-│   └── skills/              # AI 协作 Skill 集（8 个 Skill，开箱即用）
+│   ├── skills/              # AI 协作 Skill 集（7 个 Skill，开箱即用）
+│   └── standards/           # 公共工程规范（被 backend-dev-java 系列引用）
 ├── CLAUDE.md                # 项目级 AI 协作指引（技术栈、约定、命令）
 ├── CLAUDE.local.md          # 本地个人配置（不提交 Git）
 ├── .gitignore               # 排除 CLAUDE.local.md 等本地文件
@@ -51,7 +52,7 @@ cd my-new-project/
 ### 3. 启动 AI 开发流水线
 
 ```bash
-/lt2-pipeline
+/dev-pipeline
 ```
 
 AI 自动检测项目状态，选择模式开始干活。
@@ -62,15 +63,16 @@ AI 自动检测项目状态，选择模式开始干活。
 
 | Skill | 作用 |
 |-------|------|
-| `lt2-pipeline` | 🚪 唯一入口，状态检测 + 模式路由 |
+| `dev-pipeline` | 🚪 唯一入口，状态检测 + 模式路由 |
 | `project-manager` | 📋 需求访谈 → PRD + 页面布局 |
 | `ui-designer` | 🎨 分层 UI 提示词（L1→L2→L3） |
 | `frontend-init` | 🔧 规范化前端代码 + PRD 对齐 |
 | `tech-lead` | 🏗️ 模块划分 → 数据模型 → API 设计 → 开发计划 |
-| `backend-dev` | ☕ Java Spring Boot 逐端点开发 |
+| `backend-dev-java` | ☕ Java Spring Boot 逐端点开发 |
 | `backend-dev-python` | 🐍 Python FastAPI 逐端点开发 |
-| `backend-dev-standards` | 📐 公共工程规范（日志、注释、硬编码） |
 
+> `backend-dev-java` 和 `backend-dev-python` 共享 `standards/backend-dev-standards.md`（公共工程规范：日志、注释、硬编码杜绝等），非独立 Skill。
+>
 > 详细架构说明见 [.claude/skills/ARCHITECTURE.md](.claude/skills/ARCHITECTURE.md)
 
 ---
@@ -115,7 +117,7 @@ AI 自动检测项目状态，选择模式开始干活。
 | API 设计 | `docs/specs/APIDesign.md` | tech-lead |
 | 开发计划 | `docs/milestones/DevelopmentPlan.md` | tech-lead |
 | 数据库脚本 | `app/database/SqlInit.sql` | tech-lead |
-| 进度追踪 | `docs/milestones/PROGRESS.md` | lt2-pipeline |
+| 进度追踪 | `docs/milestones/PROGRESS.md` | dev-pipeline |
 
 ---
 
@@ -146,3 +148,25 @@ Layer 4   <project>/CLAUDE.local.md 本地私密    本地路径、测试账号�
 - **只写不变的**：架构决策、约定规范、避坑指南。不写密钥和过时内容
 - **新不写旧**：CLAUDE.md 不写 PROGRESS.md 已记录的进度信息
 - **后加载覆盖前加载**：项目级覆盖用户级，本地级覆盖项目级。记忆补充但不覆盖规则
+
+### CLAUDE.local.md 示例
+
+```markdown
+# 本地个人配置
+
+## 本地路径
+- 项目路径：D:\projects\my-app
+- JDK 路径：C:\Program Files\Java\jdk-17
+
+## 数据库
+- MySQL 用户名：root
+- MySQL 密码：mypassword123
+- 数据库名：my_app_db
+
+## 测试账号
+- 测试用户：testuser / 123456
+
+## API Key（不提交 Git）
+- OpenAI API Key：sk-xxxxxxxxxxxxxxxxxxxx
+```
+

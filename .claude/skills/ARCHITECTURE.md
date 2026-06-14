@@ -8,7 +8,7 @@
 
 ```
                           ┌─────────────────────────────────────────┐
-                          │          /lt2-pipeline                  │
+                          │          /dev-pipeline                  │
                           │         唯一入口 · 纯路由               │
                           │                                         │
                           │  检测项目状态 → 选择模式 → 串行调度       │
@@ -34,14 +34,14 @@
 │                                                │                    │
 │                                                ▼                    │
 │  ┌──────────────┐   ┌──────────────┐   ┌──────────────┐            │
-│  │ ⑤ 多Agent   │   │ ④tech-lead   │   │ ③b frontend- │            │
-│  │   并行开发   │   │              │   │    init       │            │
+│  │ ③b frontend- │   │ ④tech-lead   │   │ ⑤ 多Agent   │            │
+│  │    init       │   │              │   │   并行开发   │            │
 │  │              │   │ 技术上下文    │   │              │            │
-│  │ 无耦合→并行   │◀──│ 模块划分      │◀──│ 规范化改造    │            │
-│  │ 有依赖→串行   │   │ 数据模型      │   │ PRD对齐检查   │            │
+│  │ 规范化改造    │──▶│ 模块划分      │──▶│ 无耦合→并行   │            │
+│  │ PRD对齐检查   │   │ 数据模型      │   │ 有依赖→串行   │            │
 │  │              │   │ API设计       │   │              │            │
-│  │              │   │ 开发计划      │   │ 前端就绪 ✅   │            │
-│  └──────┬───────┘   └──────────────┘   └──────────────┘            │
+│  │ 前端就绪 ✅   │   │ 开发计划      │   │              │            │
+│  └──────────────┘   └──────────────┘   └──────┬───────┘            │
 │         │                                                          │
 │         ▼                                                          │
 │  ┌──────────────────────────────────────────────┐                  │
@@ -68,11 +68,11 @@ Phase 5 入口
     │                                       │
     │  Agent 1: plan 模块                   │
     │    后端归属：Spring Boot              │
-    │    → 读取 /backend-dev/SKILL.md      │
+    │    → 读取 /backend-dev-java/SKILL.md  │
     │                                       │
     │  Agent 2: task 模块                   │
     │    后端归属：Spring Boot              │
-    │    → 读取 /backend-dev/SKILL.md      │
+    │    → 读取 /backend-dev-java/SKILL.md  │
     │                                       │
     │  Agent 3: agent 模块（AI引擎）        │
     │    后端归属：FastAPI                  │
@@ -93,7 +93,7 @@ Phase 5 入口
 ┌─────────────────┬──────────────────────────────────────────────────┐
 │ Skill            │ 职责                                             │
 ├─────────────────┼──────────────────────────────────────────────────┤
-│ lt2-pipeline     │ 🚪 唯一入口。状态检测 + 模式路由 + 进度管理       │
+│ dev-pipeline     │ 🚪 唯一入口。状态检测 + 模式路由 + 进度管理       │
 ├─────────────────┼──────────────────────────────────────────────────┤
 │ project-manager  │ 📋 需求澄清 + 页面布局讨论                        │
 │                  │    产出：PRD.md + LayoutOutline.md               │
@@ -107,7 +107,7 @@ Phase 5 入口
 │ tech-lead        │ 🏗️ 模块划分 → 数据模型 → API设计 → 开发计划       │
 │                  │    产出：4 份设计文档 + SqlInit.sql               │
 ├─────────────────┼──────────────────────────────────────────────────┤
-│ backend-dev      │ ☕ Java 后端逐端点开发                            │
+│ backend-dev-java │ ☕ Java 后端逐端点开发                            │
 │  + standards     │    技术栈：Spring Boot + MyBatis-Plus + MySQL    │
 ├─────────────────┼──────────────────────────────────────────────────┤
 │ backend-dev-     │ 🐍 Python 后端逐端点开发                          │
@@ -142,7 +142,7 @@ Phase 5 入口
 ## 规范继承链
 
 ```
-backend-dev-standards.md（公共）
+standards/backend-dev-standards.md（公共规范，非 Skill）
     ├── 日志铁律
     ├── 注释强制
     ├── 杜绝硬编码
@@ -150,7 +150,7 @@ backend-dev-standards.md（公共）
     ├── 端点实现顺序
     └── 进度追踪
 
-    ├── 被引用：backend-dev/SKILL.md
+    ├── 被引用：backend-dev-java/SKILL.md
     │      + Spring Boot · MyBatis-Plus · MySQL 特定规范
     │
     └── 被引用：backend-dev-python/SKILL.md
@@ -165,7 +165,7 @@ backend-dev-standards.md（公共）
 |------|------|
 | 前端先行，后端在后 | 页面可见后需求从抽象变具体，数据库和后端接口都是"看着前端"定的 |
 | 按框架分 Skill | Spring Boot 和 FastAPI 的代码模板差异大，强行合并会变成 if-else |
-| 公共规范独立文件 | 两份 backend-dev 原本有 ~70% 内容重复，集中后改一次就好 |
+| 公共规范独立文件 | 两份 backend-dev-java 原本有 ~70% 内容重复，集中后改一次就好 |
 | 删除 dev-coordinator | Agent 工具原生支持多智能体调度，不需要包装一个 Skill |
-| lt2-pipeline 只做路由 | 子 Skill 的工作流细节各自维护，pipeline 不复制一份 |
+| dev-pipeline 只做路由 | 子 Skill 的工作流细节各自维护，pipeline 不复制一份 |
 | PROGRESS.md 由 pipeline 管理 | 跨会话断点续接的唯一依据，「继续开发」时知道做到哪了 |

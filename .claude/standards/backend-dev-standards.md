@@ -1,6 +1,6 @@
 # 后端开发公共工程规范
 
-> 被 `backend-dev` 和 `backend-dev-python` 引用。定义所有后端开发通用的工程纪律，与技术栈无关。
+> 被 `backend-dev-java` 和 `backend-dev-python` 引用。定义所有后端开发通用的工程纪律，与技术栈无关。
 
 ---
 
