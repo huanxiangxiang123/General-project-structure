@@ -28,6 +28,8 @@ dependency: tech-lead（需要先有 docs/specs/ 和开发计划）
 - `docs/milestones/DevelopmentPlan.md` — 里程碑与开发顺序
 - `CLAUDE.md` — 技术栈已确认（含 Python/FastAPI 相关行）
 
+> **TDD 铁律**：NO CODE WITHOUT A FAILING TEST FIRST。完整规则见 [backend-dev-standards.md](../standards/backend-dev-standards.md#tdd-铁律)。
+
 ---
 
 ## Step 0：基础环境准备（仅首次执行一次）
@@ -178,18 +180,26 @@ curl http://localhost:8000/health  # → {"status":"ok"}
 
 从 `docs/specs/APIDesign.md` 读取契约，结合调用方代码验证。APIDesign.md 是概要设计，实现时可微调，调整后回写。
 
-### 2. 实现流程（自底向上）
+### 2. 实现流程（TDD 驱动，自底向上）
 
 ```
-① Pydantic 模型（models/request.py + response.py）
-   ↓
-② 业务逻辑层（services/）
-   ↓
-③ 路由层（routers/）
-   ↓
-④ 注册路由（main.py 中 include_router）
-   ↓
-⑤ 手动验证（curl）
+① RED：写失败的测试
+   用 pytest + httpx 写端点集成测试 → 运行确认失败（不是语法错误）
+   TestClient 或 httpx.AsyncClient 发送请求 → 断言状态码和响应体
+      ↓
+② Pydantic 模型（models/request.py + response.py）
+      ↓
+③ 业务逻辑层（services/）
+      ↓
+④ 路由层（routers/）
+      ↓
+⑤ 注册路由（main.py 中 include_router）
+      ↓
+⑥ GREEN：运行测试 → 确认全部通过
+      ↓
+⑦ curl 复核：用 curl 端到端验证（真实 HTTP 调用）
+      ↓
+⑧ REFACTOR：清理代码，保持测试绿色
 ```
 
 ### 3. 各层 FastAPI 规范

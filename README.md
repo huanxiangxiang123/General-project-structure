@@ -63,30 +63,34 @@ AI 自动检测项目状态，选择模式开始干活。
 
 | Skill | 作用 |
 |-------|------|
-| `dev-pipeline` | 🚪 唯一入口，状态检测 + 模式路由 |
-| `project-manager` | 📋 需求访谈 → PRD + 页面布局 |
+| `dev-pipeline` | 🚪 唯一入口，状态检测 + 项目类型判断 + 模式路由 |
+| `project-manager` | 📋 需求访谈 → 替代方案 → PRD + 页面布局 + self-review |
 | `ui-designer` | 🎨 分层 UI 提示词（L1→L2→L3） |
 | `frontend-init` | 🔧 规范化前端代码 + PRD 对齐 |
 | `tech-lead` | 🏗️ 模块划分 → 数据模型 → API 设计 → 开发计划 |
-| `backend-dev-java` | ☕ Java Spring Boot 逐端点开发 |
-| `backend-dev-python` | 🐍 Python FastAPI 逐端点开发 |
+| `backend-dev-java` | ☕ Java Spring Boot 逐端点 TDD 开发 |
+| `backend-dev-python` | 🐍 Python FastAPI 逐端点 TDD 开发 |
+| `code-review` | 🔍 三阶段审查：Spec 合规 → 代码质量 → 安全 |
+| `ship` | 🚀 发布流程：测试 → review → changelog → PR |
+| `writing-skills` | 📝 教你编写 Skill 的 meta-skill |
 
-> `backend-dev-java` 和 `backend-dev-python` 共享 `standards/backend-dev-standards.md`（公共工程规范：日志、注释、硬编码杜绝等），非独立 Skill。
+> `backend-dev-java` 和 `backend-dev-python` 共享 `standards/backend-dev-standards.md`（公共工程规范：TDD 铁律、调试铁律、日志、注释、硬编码杜绝等）。
 >
-> 详细架构说明见 [.claude/skills/ARCHITECTURE.md](.claude/skills/ARCHITECTURE.md)
+> 工程哲学见 [.claude/skills/ETHOS.md](.claude/skills/ETHOS.md)。详细架构说明见 [.claude/skills/ARCHITECTURE.md](.claude/skills/ARCHITECTURE.md)
 
 ---
 
 ## 核心流程
 
 ```
-前端先行 → 页面可见，需求确定 → 数据库设计 → 后端开发
+前端先行（Web全栈项目）→ 需求确定 → 数据库设计 → TDD 后端开发
+纯后端项目跳过前端阶段，用 API 文档 + curl 替代页面可视化
 ```
 
-1. **产品沟通** — 澄清需求，产出 PRD 和页面布局
-2. **UI 设计** — 生成分层提示词，用户拿去外部平台生成前端代码
-3. **前端规范化** — 补路由、拦截器、目录规范，检查与 PRD 的一致性
-4. **技术设计** — 看前端定数据模型和 API，划分模块，制定开发计划
+1. **产品沟通** — 澄清需求，讨论替代方案，产出 PRD 和页面布局
+2. **UI 设计**（按需） — 生成分层提示词，生成前端代码
+3. **前端规范化**（按需） — 补路由、拦截器、目录规范，检查与 PRD 的一致性
+4. **技术设计** — 看前端/API 定数据模型和接口，划分模块，制定开发计划
 5. **并行开发** — 无耦合模块多 Agent 同时开工，基础模块串行
 6. **联调收尾** — 全链路验收，清理死数据
 
@@ -96,9 +100,9 @@ AI 自动检测项目状态，选择模式开始干活。
 
 | 你说 | → AI 选 |
 |------|---------|
-| 「启动一个新项目」 | 🆕 新建 — 完整流水线 |
-| 「加一个 XX 功能」 | ➕ 扩展 — 增量叠加 |
-| 「修 XX bug」 | 🔧 维护 — 单 Agent 闭环 |
+| 「启动一个新项目」 | 🆕 新建 — 完整流水线（纯后端自动跳过前端阶段） |
+| 「加一个 XX 功能」 | ➕ 扩展 — 增量叠加，E4 强制闸门 |
+| 「修 XX bug」 | 🔧 维护 — 四阶段调试闭环（M1 根因→M2 修复→M3 验证→M4 汇报） |
 
 ---
 

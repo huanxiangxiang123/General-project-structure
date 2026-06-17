@@ -107,12 +107,21 @@ Phase 5 入口
 │ tech-lead        │ 🏗️ 模块划分 → 数据模型 → API设计 → 开发计划       │
 │                  │    产出：4 份设计文档 + SqlInit.sql               │
 ├─────────────────┼──────────────────────────────────────────────────┤
-│ backend-dev-java │ ☕ Java 后端逐端点开发                            │
+│ backend-dev-java │ ☕ Java 后端逐端点 TDD 开发                       │
 │  + standards     │    技术栈：Spring Boot + MyBatis-Plus + MySQL    │
 ├─────────────────┼──────────────────────────────────────────────────┤
-│ backend-dev-     │ 🐍 Python 后端逐端点开发                          │
+│ backend-dev-     │ 🐍 Python 后端逐端点 TDD 开发                     │
 │  python          │    技术栈：FastAPI + Pydantic + httpx            │
 │  + standards     │                                                  │
+├─────────────────┼──────────────────────────────────────────────────┤
+│ code-review 🆕    │ 🔍 三阶段审查：Spec 合规 → 代码质量 → 安全        │
+│                  │    分级：Critical / Important / Minor            │
+├─────────────────┼──────────────────────────────────────────────────┤
+│ ship 🆕           │ 🚀 发布流程：测试 → review → changelog → PR       │
+│                  │    硬闸门：测试不过 / review Critical = 终止      │
+├─────────────────┼──────────────────────────────────────────────────┤
+│ writing-skills 🆕 │ 📝 教你编写 Skill 的 meta-skill                  │
+│                  │    产出：符合 LT2 规范的新 Skill                  │
 └─────────────────┴──────────────────────────────────────────────────┘
 ```
 
@@ -124,17 +133,17 @@ Phase 5 入口
 用户说...
     │
     ├─ "启动一个新项目" ──→ 🆕 新建
-    │   ①→②→③→③b→④→⑤→⑥
+    │   ①→②→③→③b→④→⑤（含 review 闸门）→⑥
     │   全流程，~5-7 个确认点
+    │   纯后端项目自动跳过 ②③③b
     │
     ├─ "加一个XX功能" ──→ ➕ 扩展
     │   只跑涉及新功能的部分，增量叠加
-    │   ①→②→③→③b→④→⑤（按需，只新模块）
+    │   E1→(E2→E3按需)→E4（强制闸门）→E5→E6
     │
     └─ "修XX bug" ──→ 🔧 维护
-        单 Agent 闭环
-        M1定位 → M2修改 → M3验证 → M4汇报
-        最小 diff · 不改架构
+         M1 根因调查（四阶段调试）→ M2 修复 → M3 验证 → M4 汇报
+         最小 diff · 不改架构 · NO FIX WITHOUT ROOT CAUSE
 ```
 
 ---
@@ -142,7 +151,15 @@ Phase 5 入口
 ## 规范继承链
 
 ```
+ETHOS.md（工程哲学，注入 dev-pipeline preamble）
+    ├── Boil the Ocean：AI 边际成本近零 → 做完整的版本
+    ├── Search Before Building：三层次知识搜索
+    ├── User Sovereignty：AI 推荐，用户决定
+    └── Completeness is cheap：完整性压缩比 3x~100x
+
 standards/backend-dev-standards.md（公共规范，非 Skill）
+    ├── TDD 铁律：NO CODE WITHOUT A FAILING TEST FIRST
+    ├── 调试铁律：NO FIXES WITHOUT ROOT CAUSE INVESTIGATION
     ├── 日志铁律
     ├── 注释强制
     ├── 杜绝硬编码
@@ -164,8 +181,13 @@ standards/backend-dev-standards.md（公共规范，非 Skill）
 | 决策 | 理由 |
 |------|------|
 | 前端先行，后端在后 | 页面可见后需求从抽象变具体，数据库和后端接口都是"看着前端"定的 |
+| 纯后端项目跳过前端阶段 | 用 APIDesign.md + curl 替代页面可视化，同样倒逼需求确定 |
+| TDD 铁律 | 从 superpowers 引入：没看测试失败就不确定测试测了对的东西 |
+| 调试铁律 | 从 superpowers + gstack 引入：没找到根因就动手 = 猜 |
+| 两阶段 Review 闸门 | 从 superpowers 引入：每个 Agent 完成后自动 spec 合规 + 代码质量审查 |
 | 按框架分 Skill | Spring Boot 和 FastAPI 的代码模板差异大，强行合并会变成 if-else |
-| 公共规范独立文件 | 两份 backend-dev-java 原本有 ~70% 内容重复，集中后改一次就好 |
-| 删除 dev-coordinator | Agent 工具原生支持多智能体调度，不需要包装一个 Skill |
+| 公共规范独立文件 | 多个后端 Skill 的公共纪律统一维护，改一次全部生效 |
 | dev-pipeline 只做路由 | 子 Skill 的工作流细节各自维护，pipeline 不复制一份 |
-| PROGRESS.md 由 pipeline 管理 | 跨会话断点续接的唯一依据，「继续开发」时知道做到哪了 |
+| PROGRESS.md 由 pipeline 管理 | 跨会话断点续接的唯一依据，「继续开发」时判断断点 |
+| ship Skill 独立 | 发布流程够复杂（测试→review→changelog→PR），值得一个独立 Skill |
+| ETHOS.md 注入 | 工程哲学塑造 AI 的决策偏好——不只是规则，是信念 |

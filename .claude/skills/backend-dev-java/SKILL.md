@@ -31,6 +31,8 @@ dependency: tech-lead（需要先有 docs/specs/ 和开发计划）
 - `app/backend/` — 后端脚手架就绪
 - 数据库已安装并可连接
 
+> **TDD 铁律**：NO CODE WITHOUT A FAILING TEST FIRST。完整规则见 [backend-dev-standards.md](../standards/backend-dev-standards.md#tdd-铁律)。
+
 ---
 
 ## Step 0：基础环境准备（仅首次执行一次）
@@ -103,18 +105,28 @@ backend/src/main/resources/
 
 从 `docs/specs/APIDesign.md` 读取当前端点的契约，结合前端代码验证。APIDesign.md 是概要设计，实现时可根据前端实际需要微调参数和字段，调整后回写。
 
-### 2. 实现流程（自底向上）
+### 2. 实现流程（TDD 驱动，自底向上）
 
 ```
-① 数据模型定义（如有新表 → DDL + Entity）
-   ↓
-② 数据访问层（Mapper 接口 + Mapper XML）
-   ↓
-③ 业务逻辑层（Service 接口 + 实现）
-   ↓
-④ 接口层（Controller）
-   ↓
-⑤ 手动验证（curl）
+① RED：写失败的测试
+   写 Controller 集成测试或 Service 单元测试，验证端点的预期行为
+   @WebMvcTest 或 @SpringBootTest 写测试 → 运行确认失败（不是语法错误）
+      ↓
+② 数据模型定义（如有新表 → DDL + Entity）
+      ↓
+③ 数据访问层（Mapper 接口 + Mapper XML）
+      ↓
+④ 业务逻辑层（Service 接口 + 实现）
+      ↓
+⑤ 接口层（Controller）
+      ↓
+⑥ GREEN：运行测试 → 确认全部通过
+      ↓
+⑦ curl 复核：用 curl 端到端验证（真实 HTTP 调用）
+      ↓
+⑧ REFACTOR：清理代码，保持测试绿色
+      ↓
+⑨ 前端对接：死数据替换为真实 API 调用
 ```
 
 ### 3. 各层 Spring Boot 规范
